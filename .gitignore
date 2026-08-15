@@ -1,0 +1,22 @@
+# ---------- Secrets (NEVER commit) ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Dependencies ----------
+node_modules/
+
+# ---------- Next.js / build ----------
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# ---------- Backend uploads ----------
+backend/uploads/
+
+# ---------- Logs / misc ----------
+*.log
+.DS_Store
+Thumbs.db

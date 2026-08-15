@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--bg-body);
+  --color-foreground: var(--text-primary);
+  --color-primary: #6366f1;
+  --color-primary-dark: #4f46e5;
+  --color-secondary: #06b6d4;
+  --color-accent: #f59e0b;
+  --color-danger: #ef4444;
+  --color-success: #22c55e;
+  --radius: 0.75rem;
+}
+
+:root {
+  --bg-body: #0a0a0f;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-muted: rgba(255, 255, 255, 0.4);
+  --text-disabled: rgba(255, 255, 255, 0.25);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-hover: rgba(255, 255, 255, 0.2);
+  --glass-bg-light: rgba(255, 255, 255, 0.1);
+  --glass-bg-lighter: rgba(255, 255, 255, 0.15);
+  --overlay-bg: rgba(0, 0, 0, 0.6);
+  --overlay-light: rgba(0, 0, 0, 0.4);
+  --blob-primary: rgba(99, 102, 241, 0.15);
+  --blob-secondary: rgba(6, 182, 212, 0.12);
+  --blob-accent: rgba(245, 158, 11, 0.08);
+}
+
+[data-theme="light"] {
+  --bg-body: #f0f2f5;
+  --text-primary: #1a1a2e;
+  --text-secondary: rgba(0, 0, 0, 0.55);
+  --text-muted: rgba(0, 0, 0, 0.35);
+  --text-disabled: rgba(0, 0, 0, 0.2);
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-border-hover: rgba(0, 0, 0, 0.15);
+  --glass-bg-light: rgba(0, 0, 0, 0.04);
+  --glass-bg-lighter: rgba(0, 0, 0, 0.06);
+  --overlay-bg: rgba(255, 255, 255, 0.6);
+  --overlay-light: rgba(255, 255, 255, 0.4);
+  --blob-primary: rgba(99, 102, 241, 0.1);
+  --blob-secondary: rgba(6, 182, 212, 0.08);
+  --blob-accent: rgba(245, 158, 11, 0.05);
+}
+
+body {
+  background: var(--bg-body);
+  color: var(--text-primary);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+@layer base {
+  input,
+  textarea,
+  select {
+    color: var(--text-primary);
+  }
+}
+
+/* ── Scroll-performance glass utilities ── */
+/* Full blur when idle, reduced blur while scrolling */
+@utility glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+  will-change: transform;
+}
+
+.is-scrolling .glass,
+.is-scrolling .glass-light,
+.is-scrolling [class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+@utility glass-light {
+  background: var(--glass-bg-lighter);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border-hover);
+}
+
+@utility glass-dark {
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+}
+
+[data-theme="light"] .glass-dark {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+@utility glow-primary {
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.3), 0 0 60px rgba(99, 102, 241, 0.1);
+}
+
+@utility glow-accent {
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.3), 0 0 60px rgba(245, 158, 11, 0.1);
+}
+
+@utility text-gradient {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility text-primary {
+  color: var(--text-primary);
+}
+
+@utility text-secondary {
+  color: var(--text-secondary);
+}
+
+@utility text-muted {
+  color: var(--text-muted);
+}
+
+@utility bg-glass {
+  background: var(--glass-bg);
+}
+
+@utility bg-glass-light {
+  background: var(--glass-bg-light);
+}
+
+@utility border-glass {
+  border-color: var(--glass-border);
+}
+
+@utility border-glass-hover {
+  border-color: var(--glass-border-hover);
+}
+
+@utility overlay {
+  background: var(--overlay-bg);
+}
+
+[data-theme="light"] .glass input::placeholder,
+[data-theme="light"] input::placeholder {
+  color: rgba(0, 0, 0, 0.3);
+}
+
+/* ── Scroll-container GPU acceleration ── */
+.scroll-container {
+  will-change: scroll-position;
+  transform: translateZ(0);
+}
+
+/* ── Decorative blobs (reduced blur for GPU sanity) ── */
+.blob-1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--blob-primary), transparent 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+  position: fixed;
+  top: -100px;
+  right: -100px;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.blob-2 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, var(--blob-secondary), transparent 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+  position: fixed;
+  bottom: -100px;
+  left: -80px;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.blob-3 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, var(--blob-accent), transparent 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ── AI Chatbot animations ── */
+@keyframes ai-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ai-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-ai-ring {
+  animation: ai-ring-spin 7s linear infinite;
+}
+
+.animate-ai-float {
+  animation: ai-float 3s ease-in-out infinite;
+}

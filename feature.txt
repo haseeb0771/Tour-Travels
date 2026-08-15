@@ -1,0 +1,148 @@
+========================================
+  TOUR TRAVELS — Complete Feature List
+========================================
+
+─── ADMIN FEATURES ─────────────────────
+
+Dashboard
+  • Dashboard stats (total bookings, revenue, active tours, users,
+    month-over-month change %)
+  • Recent bookings list (last 5)
+  • Monthly trend charts (user growth, booking trends)
+  • Quick action links (create tour, manage carousels, view bookings,
+    manage users, settings)
+
+Tour Management
+  • Create / Edit / Delete tours
+  • Toggle tour status (active / draft)
+  • Search & filter tours
+  • Paginated tour list
+  • View tour details modal
+  • Batch CRUD (add / remove / update batches per tour)
+  • Pickup location management per batch
+
+Booking Management
+  • View all bookings with pagination
+  • Filter by payment status and tour
+  • Update booking payment status (pending / paid / cancelled)
+  • Booking trend chart (12-month)
+
+Review Moderation
+  • View all reviews (with search & status filter)
+  • Enable / Disable reviews (toggle isActive)
+  • Delete reviews permanently
+
+Carousel Management
+  • Create / Edit / Delete carousel slides
+  • Drag-and-drop reorder
+  • Toggle carousel status
+
+Expense & Profitability
+  • Tour / Batch selector via searchable dropdowns
+  • Create expense entries (category, amount, payment method, date, notes)
+  • Delete expenses
+  • Analytics: total revenue, total expense, net profit (profit/loss badge),
+    profit margin gauge
+  • Category breakdown donut chart (Recharts)
+  • Expense log with search & category filter
+
+User Management
+  • View all users with booking counts
+  • Monthly user growth chart (12-month)
+
+Settings
+  • Company info (name, logo, email, phone, address)
+  • Social media links (Instagram, Facebook, TikTok)
+  • Payment methods (custom manual methods, add/remove/enable)
+  • Payment gateway toggles (JazzCash / EasyPaisa / Stripe)
+  • Theme toggle (light / dark mode)
+  • Social API credentials (Facebook, Instagram, TikTok, WhatsApp)
+  • Test connection per social platform
+
+Social Media Publishing
+  • Post to Facebook Page
+  • Post to Instagram Business
+  • Post to TikTok
+  • Post to WhatsApp Business
+  • Media upload with preview
+  • Multi-platform cross-posting
+  • Per-platform publish result display
+
+─── USER FEATURES ──────────────────────
+
+Authentication
+  • Register (name, email, password)
+  • Login (email + password)
+  • Logout (with confirmation modal)
+  • Session persistence via httpOnly cookies (access + refresh tokens)
+
+Profile
+  • View profile (name displayed in header)
+  • Update profile (name, phone)
+
+Booking
+  • Book a tour (select batch, pickup location, seats)
+  • View my bookings (paginated)
+  • View booking receipt (modal with print/download)
+  • Live departure countdown timer (days/hours/minutes/seconds)
+  • Write a review for paid bookings (star rating + text)
+
+Wishlist / Saved Tours
+  • Save a tour (heart icon on tour cards)
+  • Remove a saved tour
+  • View all saved tours on dedicated /saved page
+
+─── MUTUAL FEATURES ────────────────────
+
+Home Page
+  • Auto-rotating hero carousel with timeline navigation
+  • Search & filter bar (keyword, region, duration, price range, sort)
+  • Tour grid with pagination ("Show More")
+  • Wall of Memories (auto-scrolling marquee + grid gallery)
+    with full-screen lightbox modal
+  • Reviews section (paginated, "Load More")
+  • Contact section (address, phone, email, social media links)
+
+Tour Discovery
+  • Tour detail page (images, itinerary, included/excluded, batches)
+  • Batch availability gauge (remaining / total seats)
+  • Pickup location picker
+  • Suggested tours (same region)
+
+Payment
+  • Multi-gateway checkout modal (JazzCash / EasyPaisa / Stripe)
+  • Dynamic active payment methods from settings
+  • Booking success / failure result pages
+
+UI / UX
+  • Dark / Light theme toggle
+  • Toast notifications (success, error, warning, info)
+  • Responsive glassmorphic design
+  • Scroll-snap layout on home page
+  • Collapsible admin sidebar with drag-to-resize
+  • Mobile hamburger menu with full nav
+
+─── TECHNICAL INFRASTRUCTURE ───────────
+
+Backend
+  • Express.js REST API (CommonJS)
+  • MongoDB with Mongoose ODM
+  • JWT authentication (access + refresh token rotation)
+  • Argon2 password hashing
+  • Joi request validation middleware
+  • Global error handler (Mongoose, JWT, duplicate key, cast errors)
+  • Rate limiting (global + auth endpoints)
+  • CORS, Helmet, Mongo sanitize, Compression
+  • In-memory cache for tours and settings
+  • AES-256-GCM encryption for social API tokens at rest
+  • Health check endpoint
+  • Seed scripts (tours, carousels, reviews)
+
+Frontend
+  • Next.js 16 with TypeScript
+  • Tailwind CSS v4
+  • Framer Motion animations
+  • Recharts (admin charts)
+  • API proxy via next.config.ts rewrites
+  • Context-based auth, settings, theme providers
+  • Glassmorphic UI component library
